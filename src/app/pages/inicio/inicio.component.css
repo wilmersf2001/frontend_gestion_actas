@@ -1,0 +1,79 @@
+.container{
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+ 
+ .container_card{
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-gap: 1rem;
+  row-gap: 2rem;
+}
+
+.card{
+  background-color: #f9f9f9;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  overflow: hidden;
+  transition: all 0.3s ease;
+  padding: 1rem;
+ }
+
+ .card_header{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+ }
+ .card_content{
+  padding: 1rem 1rem 0 1rem;
+  font-size: 4rem;
+  text-align: center;
+ }
+
+ .card_content p{
+  margin: 0;
+  padding: 2.5rem 0;
+ }
+
+ .card_content p span{
+  font-size: large;
+ }
+
+ .card_options{
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+ }
+
+ .container_graphics{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-gap: 1rem;
+ }
+
+ highcharts-chart:nth-child(1){
+  grid-column: span 2;
+ }
+
+@media (max-width: 1024px) {
+  .container_card{
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  }
+
+  .card_content{
+    font-size: 3rem;
+   }
+  
+  .summary {
+    grid-column: 1 / -1; 
+  }
+
+  .container_graphics{
+    grid-template-columns: repeat(1, 1fr);
+  }
+
+  highcharts-chart:nth-child(2){
+    grid-column: span 2;
+   }
+}

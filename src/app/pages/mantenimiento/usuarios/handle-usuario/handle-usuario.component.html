@@ -1,0 +1,98 @@
+<div class="container">
+  <div class="header-dialog">
+    <h2 mat-dialog-title>{{ titulo }}</h2>
+  </div>
+  <mat-divider></mat-divider>
+  <form [formGroup]="form" (ngSubmit)="submitForm()">
+    <div mat-dialog-content class="dialog-content">
+      @if ($action == 'CREATE' || $action == 'UPDATE') {
+      <div class="input-container">
+        <!-- Nombre -->
+        <mat-form-field appearance="outline">
+          <mat-label>Nombre</mat-label>
+          <input matInput placeholder="Placeholder" formControlName="nombre" />
+        </mat-form-field>
+        <!-- Ap Paterno -->
+        <mat-form-field appearance="outline">
+          <mat-label>Ap. Paterno</mat-label>
+          <input
+            matInput
+            placeholder="Placeholder"
+            formControlName="ap_paterno"
+          />
+        </mat-form-field>
+        <!-- Ap Materno -->
+        <mat-form-field appearance="outline">
+          <mat-label>Ap. Materno</mat-label>
+          <input
+            matInput
+            placeholder="Placeholder"
+            formControlName="ap_materno"
+          />
+        </mat-form-field>
+        <!-- Email -->
+        <mat-form-field appearance="outline">
+          <mat-label>Email</mat-label>
+          <input
+            matInput
+            placeholder="Placeholder"
+            formControlName="email"
+            type="email"
+          />
+        </mat-form-field>
+        <!-- Telefono -->
+        <mat-form-field appearance="outline">
+          <mat-label>Telefono</mat-label>
+          <input
+            matInput
+            placeholder="Placeholder"
+            formControlName="telefono"
+          />
+        </mat-form-field>
+        <!-- Estado -->
+        <mat-form-field appearance="outline">
+          <mat-label>Estado</mat-label>
+          <mat-select placeholder="Placeholder" formControlName="estado">
+            <mat-option [value]="1">Activado</mat-option>
+            <mat-option [value]="0">Desactivado</mat-option>
+          </mat-select>
+        </mat-form-field>
+        <!-- Rol -->
+        <mat-form-field appearance="outline">
+          <mat-label>Rol</mat-label>
+          <mat-select placeholder="Placeholder" formControlName="rol_id">
+            @for (rol of roles; track rol.id) {
+            <mat-option [value]="rol.id">{{ rol.nombre }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+      }@else{
+      <div class="icon">
+        <mat-icon>warning</mat-icon>
+      </div>
+      <p>
+        ¿Está seguro que desea eliminar esta Usuario? Todos sus datos de
+        <strong>{{ $user.nombres }}</strong> serán eliminados permanentemente.
+        Esta acción no se puede deshacer.
+      </p>
+      }
+    </div>
+    <mat-divider></mat-divider>
+    <div mat-dialog-actions class="dialog-actions">
+      <button type="button" mat-button (click)="closeModal(false)">
+        Cancelar
+      </button>
+      <button mat-raised-button [color]="colorButton">
+        @if(actionLoading){
+        <mat-icon>
+          <mat-spinner class="spinner-save" diameter="18"></mat-spinner>
+        </mat-icon>
+        }@else{
+        <mat-icon>{{ iconButton }}</mat-icon>
+        }
+        {{ nameButton }}
+      </button>
+    </div>
+  </form>
+</div>

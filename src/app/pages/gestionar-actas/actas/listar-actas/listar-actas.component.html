@@ -1,0 +1,159 @@
+<div class="container">
+  <h1>Registro de Actas</h1>
+
+  <div class="search">
+    <mat-form-field appearance="outline">
+      <mat-label>Buscar Acta</mat-label>
+      <input
+        type="search"
+        matInput
+        placeholder="Filtrar por nombre, descripción, etc."
+        (keyup)="applyFilter($event)"
+      />
+      <mat-icon matSuffix>search</mat-icon>
+      <mat-hint> Realice búsquedas por nombre o descripción </mat-hint>
+    </mat-form-field>
+  </div>
+
+  <div class="add">
+    <button mat-raised-button color="primary" (click)="createActa()">
+      <mat-icon>add</mat-icon> Crear
+    </button>
+  </div>
+
+  @if(loading){
+  <div class="spinner">
+    <mat-spinner diameter="50"></mat-spinner>
+  </div>
+  }@else { @if (total == 0) {
+  <app-alert
+    icon="info"
+    title="No se encontraron datos"
+    message="No se encontraron datos para las actas registradas."
+  ></app-alert>
+  } }
+  <div [hidden]="loading || total === 0">
+    <div class="table">
+      <table mat-table [dataSource]="dataSource" class="mat-elevation-z8">
+        <ng-container matColumnDef="id">
+          <th mat-header-cell *matHeaderCellDef>No.</th>
+          <td mat-cell *matCellDef="let user; let i = index">{{ i + 1 }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="titulo">
+          <th mat-header-cell *matHeaderCellDef>Título</th>
+          <td mat-cell *matCellDef="let datos">{{ datos.titulo }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="rol_convocante_id">
+          <th mat-header-cell *matHeaderCellDef>Rol de Convocante</th>
+          <td mat-cell *matCellDef="let datos">
+            {{ datos.rol_convocante_id.nombre }}
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="fecha_hora_creacion">
+          <th mat-header-cell *matHeaderCellDef>Creación</th>
+          <td mat-cell *matCellDef="let datos">
+            {{ datos.fecha_creacion }} {{ datos.hora_creacion }}
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="participantes_ids">
+          <th mat-header-cell *matHeaderCellDef>Participantes</th>
+          <td mat-cell *matCellDef="let datos">
+            <mat-chip-set aria-label="Fish selection">
+              @for (participante of datos.participantes_ids; track
+              participante.id) {
+              <mat-chip
+                >{{ participante.nombres }}
+                {{ participante.ap_paterno }}</mat-chip
+              >
+              }
+            </mat-chip-set>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="compromiso">
+          <th mat-header-cell *matHeaderCellDef>Compromiso</th>
+          <td mat-cell *matCellDef="let datos">
+            {{ datos.compromiso }}
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="fecha_inicio">
+          <th mat-header-cell *matHeaderCellDef>Fecha Inicio</th>
+          <td mat-cell *matCellDef="let datos">
+            {{ datos.fecha_inicio_comp }}
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="fecha_fin">
+          <th mat-header-cell *matHeaderCellDef>Fecha Fin</th>
+          <td mat-cell *matCellDef="let datos">
+            {{ datos.fecha_fin_comp }}
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="responsable_id">
+          <th mat-header-cell *matHeaderCellDef>Responsable</th>
+          <td mat-cell *matCellDef="let datos">
+            {{ datos.responsable_id.nombres }}
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="seguimiento_id">
+          <th mat-header-cell *matHeaderCellDef>Realiza Seguimiento</th>
+          <td mat-cell *matCellDef="let datos">
+            {{ datos.seguimiento_id.nombres }}
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="estado">
+          <th mat-header-cell *matHeaderCellDef>Estado</th>
+          <td mat-cell *matCellDef="let datos">
+            <div [ngClass]="datos.estado" class="badges">
+              {{ datos.estado }}
+            </div>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="acciones">
+          <th style="text-align: center" mat-header-cell *matHeaderCellDef>
+            Acción
+          </th>
+          <td mat-cell *matCellDef="let user">
+            <!--             <div class="escritorio">
+              <button
+                mat-icon-button
+                matTooltip="editar"
+                matTooltipPosition="left"
+                (click)="openDialog('UPDATE', user)"
+              >
+                <mat-icon color="primary">edit</mat-icon>
+              </button>
+              <button
+                mat-icon-button
+                matTooltip="eliminar"
+                matTooltipPosition="right"
+                (click)="openDialog('DELETE', user)"
+              >
+                <mat-icon color="warn">delete</mat-icon>
+              </button>
+            </div> -->
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+      </table>
+    </div>
+    <mat-paginator
+      [length]="total"
+      [pageSize]="10"
+      [pageSizeOptions]="[5, 10, 25, 100]"
+      aria-label="Select page"
+    >
+    </mat-paginator>
+  </div>
+</div>

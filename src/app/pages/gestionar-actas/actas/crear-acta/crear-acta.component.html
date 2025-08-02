@@ -1,0 +1,246 @@
+<div class="container">
+  <button mat-mini-fab color="primary" (click)="regresar()">
+    <mat-icon>arrow_back</mat-icon>
+  </button>
+  <div class="left-panel">
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      <h2>Creación de Acta</h2>
+      <div class="form-div">
+        <mat-form-field appearance="outline" class="input-column">
+          <mat-label>Título</mat-label>
+          <input matInput placeholder="Placeholder" formControlName="titulo" />
+          <mat-error>Título es un campo <strong>requerido</strong></mat-error>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Fecha Hoy</mat-label>
+          <input
+            matInput
+            [matDatepicker]="picker"
+            formControlName="fecha_actual"
+          />
+          <mat-datepicker-toggle
+            matIconSuffix
+            [for]="picker"
+          ></mat-datepicker-toggle>
+          <mat-datepicker #picker></mat-datepicker>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Rol Convocante</mat-label>
+          <input
+            type="text"
+            placeholder="Ejemplo: Alcalde"
+            aria-label="Number"
+            formControlName="rol_convocante"
+            matInput
+            [matAutocomplete]="roles"
+          />
+          <mat-icon matSuffix>lock</mat-icon>
+          <mat-error>Rol es un campo <strong>requerido</strong></mat-error>
+          <mat-autocomplete autoActiveFirstOption #roles="matAutocomplete">
+            @for (rol of filteredRoles | async; track rol.id) {
+            <mat-option
+              [value]="rol.nombre"
+              (onSelectionChange)="onRolSelected(rol)"
+              >{{ rol.nombre }}</mat-option
+            >
+            }
+          </mat-autocomplete>
+        </mat-form-field>
+      </div>
+
+      <div class="form-div">
+        <mat-form-field appearance="outline" class="input-column">
+          <mat-label>Participantes</mat-label>
+          <mat-chip-grid #chipGrid aria-label="Fruit selection">
+            @for (participante of participantes; track participante) {
+            <mat-chip-row (removed)="removeParticipante(participante)">
+              {{ participante }}
+              <button
+                matChipRemove
+                [attr.aria-label]="'remove ' + participante"
+              >
+                <mat-icon>cancel</mat-icon>
+              </button>
+            </mat-chip-row>
+            }
+          </mat-chip-grid>
+          <input
+            placeholder="Nuevo Participante..."
+            #participanteInput
+            formControlName="participantes"
+            [matChipInputFor]="chipGrid"
+            [matAutocomplete]="participante"
+            [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
+          />
+          <mat-autocomplete
+            #participante="matAutocomplete"
+            (optionSelected)="selectedParticipante($event.option.value)"
+          >
+            @for (participante of filteredParticipantes | async; track
+            participante) {
+            <mat-option
+              [value]="participante.nombres"
+              (onSelectionChange)="onParticipanteSelected(participante)"
+              >{{ participante.nombres }}</mat-option
+            >
+            }
+          </mat-autocomplete>
+        </mat-form-field>
+      </div>
+
+      <h2>Fechas y Responsables</h2>
+
+      <div class="form-div">
+        <mat-form-field appearance="outline">
+          <mat-label>Fecha Inicio</mat-label>
+          <input
+            matInput
+            [matDatepicker]="picker1"
+            formControlName="fecha_inicio"
+            (dateChange)="generatePdf()"
+          />
+          <mat-error>Fecha es un campo <strong>requerido</strong></mat-error>
+          <mat-datepicker-toggle
+            matIconSuffix
+            [for]="picker1"
+          ></mat-datepicker-toggle>
+          <mat-datepicker #picker1></mat-datepicker>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Fecha Fin</mat-label>
+          <input
+            matInput
+            [matDatepicker]="picker2"
+            formControlName="fecha_fin"
+            (dateChange)="generatePdf()"
+          />
+          <mat-error>Fecha es un campo <strong>requerido</strong></mat-error>
+          <mat-datepicker-toggle
+            matIconSuffix
+            [for]="picker2"
+          ></mat-datepicker-toggle>
+          <mat-datepicker #picker2></mat-datepicker>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Responsable</mat-label>
+          <input
+            type="text"
+            placeholder="Ejemplo: Alcalde"
+            aria-label="Number"
+            formControlName="responsable"
+            matInput
+            [matAutocomplete]="responsables"
+          />
+          <mat-icon matSuffix>handshake</mat-icon>
+          <mat-error>
+            Responsable es un campo <strong>requerido</strong>
+          </mat-error>
+          <mat-autocomplete
+            autoActiveFirstOption
+            #responsables="matAutocomplete"
+          >
+            @for (responsable of filteredResponsables | async; track
+            responsable.id) {
+            <mat-option
+              [value]="responsable.nombres"
+              (onSelectionChange)="onResponsableSelected(responsable)"
+              >{{ responsable.nombres }}</mat-option
+            >
+            }
+          </mat-autocomplete>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Seguimiento</mat-label>
+          <input
+            type="text"
+            placeholder="Ejemplo: Alcalde"
+            aria-label="Number"
+            formControlName="seguimiento"
+            matInput
+            [matAutocomplete]="seguimientos"
+          />
+          <mat-icon matSuffix>find_in_page</mat-icon>
+          <mat-error>
+            Seguimiento es un campo <strong>requerido</strong>
+          </mat-error>
+          <mat-autocomplete
+            autoActiveFirstOption
+            #seguimientos="matAutocomplete"
+          >
+            @for (seguimiento of filteredSeguimiento | async; track
+            seguimiento.id) {
+            <mat-option
+              [value]="seguimiento.nombres"
+              (onSelectionChange)="onSeguimientoSelected(seguimiento)"
+            >
+              {{ seguimiento.nombres }}
+            </mat-option>
+            }
+          </mat-autocomplete>
+        </mat-form-field>
+      </div>
+
+      <h2>Detalles de Compromiso</h2>
+
+      <div class="form-div">
+        <mat-form-field appearance="outline" class="input-column">
+          <mat-label>Compromiso</mat-label>
+          <textarea
+            matInput
+            placeholder="Ejem: Revisión de la presentación..."
+            formControlName="compromiso"
+          ></textarea>
+          <mat-error>
+            Compromiso es un campo <strong>requerido</strong>
+          </mat-error>
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="input-column">
+          <mat-label>Detalles de Compromiso</mat-label>
+          <mat-chip-grid #chipGrid2 aria-label="Enter fruits">
+            @for (detalle of detallesCompromiso; track detalle) {
+            <mat-chip-row
+              (removed)="removeCompromiso(detalle)"
+              [editable]="true"
+              (edited)="editCompromiso(detalle, $event)"
+              [aria-description]="'press enter to edit ' + detalle.descripcion"
+            >
+              {{ detalle.descripcion }}
+              <button
+                matChipRemove
+                [attr.aria-label]="'remove ' + detalle.descripcion"
+              >
+                <mat-icon>cancel</mat-icon>
+              </button>
+            </mat-chip-row>
+            }
+            <input
+              placeholder="Nuevo Detalle..."
+              [matChipInputFor]="chipGrid2"
+              [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
+              [matChipInputAddOnBlur]="addOnBlur"
+              (matChipInputTokenEnd)="addCompromiso($event)"
+            />
+          </mat-chip-grid>
+        </mat-form-field>
+      </div>
+
+      <div class="buttons">
+        <button mat-flat-button color="primary">
+          <mat-icon>save</mat-icon>
+          Guardar
+        </button>
+      </div>
+    </form>
+  </div>
+  <div class="right-panel">
+    <div class="desing-pdf">
+      @if (pdfPreview) {
+      <iframe
+        [src]="pdfPreview | domSanitizer"
+        width="100%"
+        height="500px"
+      ></iframe>
+      }
+    </div>
+  </div>
+</div>

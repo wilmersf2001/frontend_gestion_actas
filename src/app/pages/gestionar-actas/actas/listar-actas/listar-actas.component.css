@@ -1,0 +1,98 @@
+.container .search{
+  padding: 1rem 0;
+  mat-form-field{
+    width: 100%;
+  }
+}
+
+.container .add {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin: 0 0 25px 0;
+}
+
+.container .spinner {
+  display: flex;
+  justify-content: center;
+  margin-top: 3rem;
+}
+
+.container .table {
+  box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.1);
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.container .table table {
+  box-shadow: none;
+}
+
+.container .table table th {
+  background-color: #3D4EAF;
+  color: #fff;
+}
+
+.container .table table td .badges {
+  padding: .2rem .5rem;
+  border-radius: 5px;
+}
+
+.container .table table td .abierto{
+  border: 1px solid  #16a34a;
+  background-color: #f0fdf4;
+  color: #15803d;
+}
+
+.container .table table td .culminado{
+  border: 1px solid  #ca8a04;
+  background-color: #fefce8;
+  color: #a16207;
+}
+
+.container .table table td .validado{
+  border: 1px solid  #2563eb;
+  background-color: #eff6ff;
+  color: #1d4ed8;
+}
+
+.container .table table td .cerrado{
+  border: 1px solid  #4b5563;
+  background-color: #f9fafb;
+  color: #374151;
+}
+
+.container .table table .movile{
+  display: none;
+}
+
+.container .table table .escritorio{
+  display: flex;
+  padding: .5rem 0;
+  gap: .2rem;
+  justify-content: center;
+}
+
+.container mat-paginator{
+  box-shadow: 0 0 5px 0 rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 768px) {
+  .container .add {
+    margin: 15px 0 25px 0;
+  }
+
+  .container table .movile{
+    display: block !important;
+  }
+
+  .container table .escritorio{
+    display: none !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .container .add {
+      margin: 20px 0 25px 0;
+  }
+}

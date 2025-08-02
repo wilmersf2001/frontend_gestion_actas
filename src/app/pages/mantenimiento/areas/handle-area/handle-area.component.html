@@ -1,0 +1,74 @@
+<div class="container">
+  <div class="header-dialog">
+    <h2 mat-dialog-title>{{ titulo }}</h2>
+  </div>
+  <mat-divider></mat-divider>
+  <form [formGroup]="form" (ngSubmit)="submitForm()">
+    <div mat-dialog-content class="dialog-content">
+      @if ($action == 'CREATE' || $action == 'UPDATE') {
+      <div class="input-container">
+        <mat-form-field appearance="outline">
+          <mat-label>Nombre</mat-label>
+          <input matInput placeholder="Placeholder" formControlName="nombre" />
+          <mat-error>Campo <strong>requerido</strong></mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Descripción</mat-label>
+          <input
+            matInput
+            placeholder="Placeholder"
+            formControlName="descripcion"
+          />
+          <mat-error>Campo <strong>requerido</strong></mat-error>
+        </mat-form-field>
+
+        @if($nivel > 1){
+        <mat-form-field appearance="outline">
+          <mat-label>Área que Pertenece</mat-label>
+          <mat-select placeholder="Placeholder" formControlName="area_id">
+            @for (area of $areasByNivel; track $index) {
+            <mat-option [value]="area.id">{{ area.nombre }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+        }
+
+        <mat-form-field appearance="outline">
+          <mat-label>Estado</mat-label>
+          <mat-select placeholder="Placeholder" formControlName="estado">
+            <mat-option [value]="1">Activado</mat-option>
+            <mat-option [value]="0">Desactivado</mat-option>
+          </mat-select>
+          <mat-error>Campo <strong>requerido</strong></mat-error>
+        </mat-form-field>
+      </div>
+      }@else{
+      <div class="icon">
+        <mat-icon>warning</mat-icon>
+      </div>
+      <p>
+        ¿Está seguro que desea eliminar esta Usuario? Todos sus datos de
+        <strong>{{ $area.nombre }}</strong> serán eliminados permanentemente.
+        Esta acción no se puede deshacer.
+      </p>
+      }
+    </div>
+    <mat-divider></mat-divider>
+    <div mat-dialog-actions class="dialog-actions">
+      <button type="button" mat-button (click)="closeModal(false)">
+        Cancelar
+      </button>
+      <button mat-raised-button [color]="colorButton">
+        @if(actionLoading){
+        <mat-icon>
+          <mat-spinner class="spinner-save" diameter="18"></mat-spinner>
+        </mat-icon>
+        }@else{
+        <mat-icon>{{ iconButton }}</mat-icon>
+        }
+        {{ nameButton }}
+      </button>
+    </div>
+  </form>
+</div>

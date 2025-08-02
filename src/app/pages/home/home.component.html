@@ -1,0 +1,22 @@
+<mat-toolbar color="primary">
+  <button mat-icon-button (click)="drawer.toggle()">
+    <mat-icon>menu</mat-icon>
+  </button>
+  <span>Mastek</span>
+  <span class="spacer"></span>
+  <button mat-icon-button [matMenuTriggerFor]="beforeMenu">
+    <mat-icon>notifications</mat-icon>
+  </button>
+  <mat-menu #beforeMenu="matMenu">
+    <button mat-menu-item>Tarea 1</button>
+    <button mat-menu-item>Tarea 2</button>
+  </mat-menu>
+</mat-toolbar>
+<mat-drawer-container autosize>
+  <mat-drawer #drawer mode="side">
+    <app-sidebar></app-sidebar>
+  </mat-drawer>
+  <div class="sidenav-content">
+    <router-outlet></router-outlet>
+  </div>
+</mat-drawer-container>

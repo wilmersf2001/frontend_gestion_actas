@@ -1,0 +1,43 @@
+.container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.container .message{
+  color: #fff;
+}
+
+.container .small-button {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: .3rem;
+}
+
+.container .small-button .close{
+  color: #FF004D;
+}
+
+.container .small-button .close .small-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+.container .small-button .error{
+  color: #FF004D;
+}
+.container .small-button .done{
+  color: #00FF00;
+}
+
+.container .small-button .error:hover {
+  background-color: #3b3436;
+}
+
+.container .small-button .done:hover {
+  background-color: #3b3436;
+}

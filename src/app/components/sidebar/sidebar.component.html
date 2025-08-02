@@ -1,0 +1,52 @@
+<div class="container">
+  <div class="sidenav-header">
+    <img src="../../../assets/img/logo.png" alt="logo" />
+    <div class="header-text">
+      <div class="oneline">
+        <div class="status-indicator">
+          <div></div>
+        </div>
+        <span>{{ userLogged.email }}</span>
+      </div>
+    </div>
+  </div>
+  <mat-nav-list>
+    <mat-tree [dataSource]="dataSource" [treeControl]="treeControl">
+      <mat-tree-node *matTreeNodeDef="let node" matTreeNodePadding>
+        <a matTreeNodeToggle mat-list-item [routerLink]="node.path">
+          <mat-icon matListItemIcon>{{ node.icon }}</mat-icon>
+          <span matListItemTitle>{{ node.name }}</span>
+        </a>
+      </mat-tree-node>
+      <mat-tree-node
+        *matTreeNodeDef="let node; when: hasChild"
+        matTreeNodePadding
+      >
+        <a matTreeNodeToggle mat-list-item>
+          <mat-icon matListItemIcon>{{ node.icon }}</mat-icon>
+          <span matListItemTitle>{{ node.name }}</span>
+        </a>
+      </mat-tree-node>
+    </mat-tree>
+  </mat-nav-list>
+  <footer>
+    <div class="logout">
+      <div class="user-name">
+        <mat-icon>account_circle</mat-icon>
+        <div>
+          {{ userLogged.nombres }} {{ userLogged.ap_paterno }}
+          {{ userLogged.ap_materno }}
+        </div>
+      </div>
+      <button
+        mat-icon-button
+        matTooltip="salir"
+        matTooltipPosition="right"
+        class="small-button"
+        (click)="logout()"
+      >
+        <mat-icon class="small-icon">logout</mat-icon>
+      </button>
+    </div>
+  </footer>
+</div>

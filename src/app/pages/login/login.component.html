@@ -1,0 +1,32 @@
+<div class="container">
+  <div class="login">
+    @if (loading) {
+    <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+    }
+    <form [formGroup]="form" class="example-form" (ngSubmit)="onSubmit()">
+      <img src="./assets/img/usuario.png" alt="Logo" width="35%" />
+      <h1>Iniciar Sesión</h1>
+      <mat-form-field appearance="outline">
+        <mat-label>Usuario</mat-label>
+        <input
+          type="text"
+          matInput
+          autocomplete="off"
+          formControlName="email"
+        />
+        <mat-error>Usuario es un campo <strong>requerido</strong></mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Contraseña</mat-label>
+        <input
+          type="password"
+          matInput
+          autocomplete="off"
+          formControlName="password"
+        />
+        <mat-error>Contraseña es un campo <strong>requerido</strong></mat-error>
+      </mat-form-field>
+      <button type="submit" mat-raised-button color="primary">Ingresar</button>
+    </form>
+  </div>
+</div>

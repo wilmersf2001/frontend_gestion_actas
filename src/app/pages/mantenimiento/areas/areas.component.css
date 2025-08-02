@@ -1,0 +1,93 @@
+.container-search{
+  padding: 1rem 0;
+  mat-form-field{
+    width: 100%;
+  }
+}
+
+.spinner {
+  display: flex;
+  justify-content: center;
+  margin-top: 3rem;
+}
+
+.add {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin: 0 0 25px 0;
+}
+
+.container-grid{
+  margin-top: 1rem;
+  display: flex;
+  gap: 1rem;
+}
+
+.container-grid .niveles{
+  width: 30%;
+} 
+
+.container-grid .container-table{
+  flex: 1;
+} 
+
+
+.container-grid .container-table .spinner {
+  display: flex;
+  justify-content: center;
+  margin-top: 3rem;
+}
+
+.container-grid .container-table .table {
+  box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.1);
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.container-grid .container-table .table table {
+  box-shadow: none;
+}
+
+.container-grid .container-table .table table th {
+  background-color: #3D4EAF;
+  color: #fff;
+}
+
+.container-grid .niveles .add{
+  margin-top: 1rem;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.container-grid .niveles .headers-align .mat-expansion-panel-header-description {
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.container-grid .niveles .headers-align .mat-mdc-form-field + .mat-mdc-form-field {
+  margin-left: 8px;
+}
+
+.container-grid .niveles .headers-align mat-list mat-list-item:hover {
+  background-color: #f5f5f5;
+  cursor: pointer;
+}
+
+.container-grid .niveles .headers-align mat-list .list-header{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+
+@media screen and (max-width: 1024px){
+  .container-grid{
+    flex-direction: column;
+  }
+
+  .container-grid .niveles{
+    width: 100%;
+  } 
+}

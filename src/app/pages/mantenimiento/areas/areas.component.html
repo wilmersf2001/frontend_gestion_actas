@@ -1,0 +1,246 @@
+<div class="container">
+  <h1>Registro de Áreas y Subáreas</h1>
+
+  <div class="container-search">
+    <mat-form-field appearance="outline">
+      <mat-label>Buscar Área o Subáreas</mat-label>
+      <input
+        type="search"
+        matInput
+        placeholder="Filtrar por nombre, etc."
+        [formControl]="searchControl"
+      />
+      <mat-icon matSuffix>search</mat-icon>
+      <mat-hint> Realice búsquedas por nombre </mat-hint>
+    </mat-form-field>
+  </div>
+
+  @if (loadingAreas) {
+  <div class="spinner">
+    <mat-spinner diameter="50"></mat-spinner>
+  </div>
+  } @else { @if (totalDataAreas == 0) {
+  <div class="add">
+    <button
+      mat-raised-button
+      color="primary"
+      (click)="openDialog('CREATE', firstLevelArea)"
+    >
+      <mat-icon>add</mat-icon> Agregar Área
+    </button>
+  </div>
+  <app-alert
+    icon="info"
+    title="No se encontraron datos"
+    message="No se encontraron datos para las áreas y subáreas registradas."
+  ></app-alert>
+  } }
+  <div [hidden]="loadingAreas || totalDataAreas === 0">
+    <div class="container-grid">
+      <div class="niveles">
+        <mat-accordion class="headers-align">
+          @for (areas of data_areas; track $index) {
+          <mat-expansion-panel
+            [expanded]="step === $index"
+            (opened)="setStep($index)"
+            hideToggle
+          >
+            <mat-expansion-panel-header>
+              <mat-panel-title> Nivel 0{{ $index + 1 }} </mat-panel-title>
+              <mat-panel-description>
+                <mat-icon>keyboard_double_arrow_down</mat-icon>
+              </mat-panel-description>
+            </mat-expansion-panel-header>
+
+            <mat-list>
+              <div class="list-header">
+                <div mat-subheader>Áreas</div>
+                @if (($index !== 0) || (userLogged.area_id === null)){
+                <button
+                  mat-mini-fab
+                  color="primary"
+                  aria-label="Example icon button with a menu icon"
+                  (click)="openDialog('CREATE', firstLevelArea + $index)"
+                >
+                  <mat-icon>add</mat-icon>
+                </button>
+                }
+              </div>
+              @for (area of areas; let j = $index; track area.id) {
+              <mat-list-item>
+                <mat-icon matListItemIcon>apartment</mat-icon>
+                <div matListItemTitle (click)="areaSelected(area)">
+                  {{ area.nombre }}
+                </div>
+                <div matListItemMeta>
+                  @if ( ($index !== 0 || j !== 0) || (userLogged.area_id ===
+                  null)) {
+                  <button
+                    type="button"
+                    mat-icon-button
+                    [matMenuTriggerFor]="menu"
+                    aria-label="Example icon-button with a menu"
+                  >
+                    <mat-icon>more_vert</mat-icon>
+                  </button>
+                  }
+                  <mat-menu #menu="matMenu">
+                    <button
+                      mat-menu-item
+                      (click)="openDialog('UPDATE', area.nivel, area)"
+                    >
+                      <mat-icon color="primary">edit</mat-icon>
+                      <span>Modificar</span>
+                    </button>
+                    <button
+                      mat-menu-item
+                      (click)="openDialog('DELETE', area.nivel, area)"
+                    >
+                      <mat-icon color="warn">delete</mat-icon>
+                      <span>Eliminar</span>
+                    </button>
+                  </mat-menu>
+                </div>
+              </mat-list-item>
+              }
+            </mat-list>
+
+            <mat-action-row>
+              @if ($index != 0) {
+              <button mat-button color="warn" (click)="prevStep()">
+                atrás
+              </button>
+              }
+              <button mat-button color="primary" (click)="nextStep()">
+                @if ($index === data_areas.length - 1) { listo } @else {
+                siguiente }
+              </button>
+            </mat-action-row>
+          </mat-expansion-panel>
+          }
+        </mat-accordion>
+        <div class="add">
+          <button
+            mat-raised-button
+            color="primary"
+            (click)="openDialog('CREATE', lastLevelArea + 1)"
+          >
+            <mat-icon>add</mat-icon> Agregar Nivel
+          </button>
+        </div>
+      </div>
+      <div class="container-table">
+        @if(!isSelectedArea){
+        <app-alert
+          [icon]="'info'"
+          [title]="'Seleccione un área o subárea'"
+          [message]="
+            'Para ver los datos de un área o subárea, seleccione uno de la lista.'
+          "
+        ></app-alert>
+        }
+        <div [hidden]="!isSelectedArea">
+          @if(loadingSubareas){
+          <div class="spinner">
+            <mat-spinner diameter="50"></mat-spinner>
+          </div>
+          }@else { @if(totalSubareas === 0){
+          <app-alert
+            [icon]="'info'"
+            [title]="'No se encontraron datos'"
+            [message]="
+              'No se encontraron datos para el área o subárea seleccionada.'
+            "
+          ></app-alert>
+          } }
+          <div [hidden]="loadingSubareas || totalSubareas === 0">
+            <h2>
+              @if (isSearching) { Resultados de la búsqueda }@else { Subáreas de
+              la <strong>{{ areaSeleccionada.nombre }}</strong>
+              }
+            </h2>
+            <div class="table">
+              <table
+                mat-table
+                [dataSource]="dataSource"
+                class="mat-elevation-z8 centered-table"
+              >
+                <ng-container matColumnDef="id">
+                  <th mat-header-cell *matHeaderCellDef>No.</th>
+                  <td mat-cell *matCellDef="let area; let i = index">
+                    {{ i + 1 }}
+                  </td>
+                </ng-container>
+
+                <ng-container matColumnDef="nombres">
+                  <th mat-header-cell *matHeaderCellDef>Nombre</th>
+                  <td mat-cell *matCellDef="let datos">{{ datos.nombre }}</td>
+                </ng-container>
+
+                <ng-container matColumnDef="descripcion">
+                  <th mat-header-cell *matHeaderCellDef>Descripción</th>
+                  <td mat-cell *matCellDef="let datos">
+                    {{ datos.descripcion }}
+                  </td>
+                </ng-container>
+
+                <ng-container matColumnDef="estado">
+                  <th mat-header-cell *matHeaderCellDef>Estado</th>
+                  <td mat-cell *matCellDef="let datos">
+                    @if (datos.estado == 0) {
+                    <button mat-flat-button color="warn">Desactivado</button>
+                    }@else {
+                    <button mat-flat-button color="primary">Activado</button>
+                    }
+                  </td>
+                </ng-container>
+
+                <ng-container matColumnDef="acciones">
+                  <th mat-header-cell *matHeaderCellDef>Acción</th>
+                  <td mat-cell *matCellDef="let area">
+                    <button
+                      mat-icon-button
+                      [matMenuTriggerFor]="menu"
+                      aria-label="Example icon-button with a menu"
+                    >
+                      <mat-icon>more_vert</mat-icon>
+                    </button>
+                    <mat-menu #menu="matMenu">
+                      <button
+                        mat-menu-item
+                        (click)="openDialog('UPDATE', area.nivel, area)"
+                      >
+                        <mat-icon color="primary">edit</mat-icon>
+                        <span>Modificar</span>
+                      </button>
+                      <button
+                        mat-menu-item
+                        (click)="openDialog('DELETE', area.nivel, area)"
+                      >
+                        <mat-icon color="warn">delete</mat-icon>
+                        <span>Eliminar</span>
+                      </button>
+                    </mat-menu>
+                  </td>
+                </ng-container>
+
+                <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                <tr
+                  mat-row
+                  *matRowDef="let row; columns: displayedColumns"
+                ></tr>
+              </table>
+            </div>
+            <mat-paginator
+              [length]="totalSubareas"
+              [pageSize]="5"
+              [pageSizeOptions]="[5, 10, 25, 100]"
+              aria-label="Select page"
+            >
+            </mat-paginator>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
